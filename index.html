@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Features Checklist – Must-Have vs Optional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .feature-row {
+            transition: all 0.2s ease;
+        }
+        .feature-row:hover {
+            background-color: #f9fafb;
+            transform: translateX(4px);
+        }
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .must-have {
+            color: #059669;
+            font-weight: 600;
+        }
+        .optional {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 py-8 px-4">
+    <div class="max-w-6xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">PWA Features Checklist</h1>
+            <p class="text-xl text-gray-600">Must-Have vs Optional Features for Progressive Web Apps</p>
+        </header>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+                            <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider w-1/4">Feature</th>
+                            <th class="px-6 py-4 text-center text-sm font-semibold uppercase tracking-wider w-1/5">Must-Have / Optional</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider w-auto">Description / Why it matters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Core Requirements -->
+                        <tr class="section-header">
+                            <td colspan="3" class="px-6 py-3 text-white font-bold text-lg">🔧 Core Requirements</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">HTTPS Protocol</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Mandatory for service workers and security. Only localhost is exempt during development. Ensures data integrity and user trust.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Valid Web App Manifest</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">JSON file that defines app metadata. Required for installation and app-like experience on home screens.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Registered Service Worker</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">JavaScript proxy between your app and network. Enables offline functionality, push notifications, and background sync.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">App Name (name & short_name)</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Identifies your app on home screen and app switcher. short_name used when space is limited (max 12 characters recommended).</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">App Icons (192px & 512px)</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Minimum required sizes for home screen and splash screen. 192px for normal displays, 512px for high-res devices. PNG format with transparent background recommended.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">start_url in Manifest</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Defines where your app launches from. Enables tracking installed app usage separately from browser visits.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Display Mode (standalone/fullscreen)</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Controls how app appears when launched. 'standalone' hides browser UI, 'fullscreen' uses entire screen. Critical for native-like feel.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Theme Color</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Sets the color of browser toolbar and status bar. Must match your brand for consistent experience across platforms.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Background Color</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Shown on splash screen while app loads. Should match your app's background to avoid jarring transitions.</td>
+                        </tr>
+
+                        <!-- Performance & Loading -->
+                        <tr class="section-header">
+                            <td colspan="3" class="px-6 py-3 text-white font-bold text-lg">⚡ Performance & Loading</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Fast Loading (< 3s on 3G)</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Critical for installability and user retention. Lighthouse score should be 90+ for performance. Use code splitting and lazy loading.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Responsive Design</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Works perfectly on all screen sizes and orientations. Mobile-first approach essential as most PWA users are on mobile devices.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Offline Functionality</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">At minimum, show custom offline page. Better: cache critical assets and content. Essential for reliability and true app-like experience.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Offline Fallback Page</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Custom page shown when user is offline and content isn't cached. Improves UX by explaining the situation and offering offline features.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">App Shell Architecture</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Cache minimal HTML, CSS, and JS needed for UI. Enables instant loading and smooth experience, even on slow networks.</td>
+                        </tr>
+
+                        <!-- User Experience -->
+                        <tr class="section-header">
+                            <td colspan="3" class="px-6 py-3 text-white font-bold text-lg">🎨 User Experience</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Installable (Install Criteria)</td>
+                            <td class="px-6 py-4 text-center must-have text-2xl">✅</td>
+                            <td class="px-6 py-4 text-gray-700">Meets browser criteria for installation prompt. Requires manifest, service worker, HTTPS, and user engagement signals.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Auto-Generated Splash Screen</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Created from manifest icons and colors. Shows during app launch on mobile. Automatic on Android, limited on iOS.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Custom Install UI/Prompt</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Custom button/banner to trigger install instead of browser's default. Increases install rates by 3-5x when done right.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">BeforeInstallPrompt Event</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Allows you to defer and customize the install prompt. Capture this event to show install prompt at optimal moment in user journey.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Deep Linking Support</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Handle URLs from external sources and route users to specific app content. Improves shareability and user acquisition.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">App Update Notification</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Detect new service worker and prompt user to refresh. Keeps users on latest version without forcing disruptive updates.</td>
+                        </tr>
+
+                        <!-- Advanced Capabilities -->
+                        <tr class="section-header">
+                            <td colspan="3" class="px-6 py-3 text-white font-bold text-lg">🚀 Advanced Capabilities</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Push Notifications</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Re-engage users even when app is closed. Requires user permission. Powerful for retention but can annoy if overused.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Background Sync</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Defer actions until user has connectivity. Perfect for messaging, posting, or data submission in offline-first apps.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Periodic Background Sync</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Fetch fresh content in background at intervals. Great for news apps, social feeds. Requires install and user engagement.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Web Share API</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Share content using native OS share sheet. Increases virality and feels native. Support for text, links, and files.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">App Badging API</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Show notification count badge on app icon. Subtle reminder that increases re-engagement without being intrusive like notifications.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Payment Request API</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Streamlined checkout using saved payment methods. Reduces cart abandonment by 20-40% in e-commerce PWAs.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Credential Management API</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Store and auto-fill credentials securely. One-tap sign-in improves conversion rates and user experience dramatically.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Web Bluetooth</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Connect to Bluetooth devices directly from browser. Essential for IoT, fitness trackers, and hardware integration use cases.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Web USB</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Access USB devices from the web. Powerful for hardware development tools, Arduino/Raspberry Pi interfaces, and peripherals.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Geolocation API</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Access user's location with permission. Critical for maps, delivery, local search, and location-based services.</td>
+                        </tr>
+                        <tr class="feature-row border-b border-gray-200">
+                            <td class="px-6 py-4 font-medium text-gray-900">Media Capture (Camera/Mic)</td>
+                            <td class="px-6 py-4 text-center optional text-2xl">➡️</td>
+                            <td class="px-6 py-4 text-gray-700">Access device camera and microphone for photos, videos, and audio recording. Essential for social, communication, and content creation apps.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="mt-12 text-center text-gray-600">
+            <p class="text-sm">✅ = Must-Have (Required for basic PWA functionality) | ➡️ = Optional (Highly recommended for enhanced experience)</p>
+            <p class="mt-4 text-xs">Built with modern web standards | Save this page for offline reference</p>
+        </footer>
+    </div>
+</body>
+</html>
